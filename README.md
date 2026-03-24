@@ -1,37 +1,57 @@
 # CppTimer
 
-#### 介绍
-cpp timer base on boost asio
+C++ timer library based on [Boost.Asio](https://www.boost.org/doc/libs/release/libs/asio/)
 
-#### 软件架构
-软件架构说明
+## 软件架构
 
+该库提供了一个基于 Boost.Asio 的定时器实现，支持周期性回调函数。
 
-#### 安装教程
+## 安装教程
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+### 前置条件
 
-#### 使用说明
+- C++11 或更高版本
+- Boost 库（包含 Asio 和 Thread 组件）
 
-1.  xxxx
-2.  xxxx
-3.  xxxx
+### 编译
 
-#### 参与贡献
+```bash
+mkdir build
+cd build
+cmake ..
+make
+```
 
-1.  Fork 本仓库
-2.  新建 Feat_xxx 分支
-3.  提交代码
-4.  新建 Pull Request
+## 使用说明
 
+### 基本用法
 
-#### 特技
+```cpp
+#include "timer.hpp"
 
-1.  使用 Readme\_XXX.md 来支持不同的语言，例如 Readme\_en.md, Readme\_zh.md
-2.  Gitee 官方博客 [blog.gitee.com](https://blog.gitee.com)
-3.  你可以 [https://gitee.com/explore](https://gitee.com/explore) 这个地址来了解 Gitee 上的优秀开源项目
-4.  [GVP](https://gitee.com/gvp) 全称是 Gitee 最有价值开源项目，是综合评定出的优秀开源项目
-5.  Gitee 官方提供的使用手册 [https://gitee.com/help](https://gitee.com/help)
-6.  Gitee 封面人物是一档用来展示 Gitee 会员风采的栏目 [https://gitee.com/gitee-stars/](https://gitee.com/gitee-stars/)
+void myCallback() {
+    // 在此处执行周期性任务
+}
+
+int main() {
+    // 创建定时器：每 1000 毫秒执行一次 myCallback
+    CppTimer timer(1000, myCallback);
+    timer.start();
+    
+    // 等待定时器运行...
+    return 0;
+}
+```
+
+更多示例请参考 [sample.cpp](sample.cpp)。
+
+## 参与贡献
+
+1. Fork 本仓库
+2. 新建 Feat_xxx 分支
+3. 提交代码
+4. 新建 Pull Request
+
+## 其他语言
+
+- [English](README.en.md)
